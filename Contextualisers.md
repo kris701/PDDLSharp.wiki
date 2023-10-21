@@ -9,7 +9,8 @@ The PDDL Contextualiser is able to give additional context to domains and proble
 * Decorates all predicates in the `ProblemDecl` with object types
 * Decorates all subnodes of the `GoalDecl` in the `ProblemDecl` with types.
 
-## Example
+***
+
 To contextualise a domain/problem:
 ```csharp
 IErrorListener listener = new ErrorListener();
