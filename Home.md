@@ -27,3 +27,10 @@ IErrorListener listener = new ErrorListener();
 ...
 ```
 Since most of the components need a listener object given to them.
+
+An example of how to parse a domain file with PDDLSharp:
+```csharp
+IErrorListener listener = new ErrorListener();
+IParser<INode> parser = new PDDLParser(listener);
+DomainDecl = parser.ParseAs<DomainDecl>(new FileInfo("domain.pddl"));
+```
