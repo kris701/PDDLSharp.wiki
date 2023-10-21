@@ -24,18 +24,6 @@ IParser<INode> parser = new PDDLParser(listener);
 ActionDecl decl = parser.ParseAs<ActionDecl>(new FileInfo("action-file.pddl"));
 ```
 
-To analyse a domain/problem (Note, the analyser will also contextualise the PDDL declaration, if it have not been contextualised):
-```csharp
-IErrorListener listener = new ErrorListener();
-IParser<INode> parser = new PDDLParser(listener);
-IAnalyser analyser = new PDDLAnalyser(listener);
-PDDLDecl decl = new PDDLDecl(
-    parser.ParseAs<DomainDecl>(new FileInfo("domain.pddl")),
-    parser.ParseAs<ProblemDecl>(new FileInfo("problem.pddl"))
-)
-analyser.Analyse(decl);
-```
-
 # Plan Parser
 There is also a plan parser that can parse [Fast Downward](https://www.fast-downward.org/) output plans.
 This format is a series of grounded action sequences, as well as a total plan cost in the end.
