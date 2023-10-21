@@ -17,9 +17,16 @@ If you encounter any problems, please make sure you have read through the wiki f
 There are a few ways to install PDDLSharp on.
 You can either find it on [Nuget Package Manager](https://www.nuget.org/packages/PDDLSharp/), [GitHub Package Manager](https://github.com/kris701/PDDLSharp/pkgs/nuget/PDDLSharp) or simply download the source code and compile it yourself.
 
-## How to use PDDLSharp?
+# How to use PDDLSharp?
 All of PDDLSharp is a large class library that you can use whatever section of you need.
 All of the project can be accessed through the common namespace `PDDLSharp.`.
+Generally, most of the core components of PDDLSharp is based on an error listener, that can record several errors (such as warnings from the analyser) at the same time. It can be set to throw at a given level of error (e.g. throw if a warning or higher is given).
+That said, you will find the general format of the components being as follows
+```csharp
+IErrorListener listener = new ErrorListener();
+...
+```
+Since most of the components need a listener object given to them.
 
 # Supported PDDL Requirements
 PDDLSharp supports a large set of requirements, all the way up to PDDL 2.2:
