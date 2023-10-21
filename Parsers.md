@@ -1,5 +1,7 @@
 PDDLSharp is equiped with a set of different parsers regarding planning. Each of the parsers work the same way, they can take in a file (or text) and parse it as specific node types.
 
+The parsers also keep track of where in the source file a given construct is located at, by saving the start character, end character and line number of it.
+
 # PDDL Parser
 The PDDL Parser is the main part of PDDLSharp.
 Its a fully fledged parser that can parser up to PDDL 2.2 files.
