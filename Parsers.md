@@ -1,7 +1,6 @@
-# Parser
 PDDLSharp is equiped with a set of different parsers regarding planning.
 
-## PDDL Parser
+# PDDL Parser
 The PDDL Parser is the main part of PDDLSharp.
 Its a fully fledged parser that can parser up to PDDL 2.2 files.
 
@@ -45,7 +44,7 @@ PDDLDecl decl = new PDDLDecl(
 analyser.Analyse(decl);
 ```
 
-## Plan Parser
+# Plan Parser
 There is also a plan parser that can parse [Fast Downward](https://www.fast-downward.org/) output plans.
 ```csharp
 IErrorListener listener = new ErrorListener();
@@ -53,7 +52,7 @@ IParser<ActionPlan> parser = new FastDownwardPlanParser(listener);
 ActionPlan plan = parser.Parse(new FileInfo("planFile.plan"));
 ```
 
-## SAS Parser
+# SAS Parser
 There is also a SAS parser that can parse [Fast Downward](https://www.fast-downward.org/) intermediate output SAS format.
 ```csharp
 IErrorListener listener = new ErrorListener();
