@@ -1,2 +1,0 @@
-- [Home](https://github.com/kris701/PDDLSharp/wiki)
-- [Parsers](https://github.com/kris701/PDDLSharp/wiki/Parsers)
