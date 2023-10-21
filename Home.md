@@ -12,3 +12,7 @@
 Welcome to PDDLSharp!
 This wiki serves to document how to use different parts of PDDLSharp.
 If you encounter any problems, please make sure you have read through the wiki first. If you can still not find an answer, feel free to make an [issue](https://github.com/kris701/PDDLSharp/issues).
+
+## How to install PDDLSharp
+There are a few ways to install PDDLSharp on.
+You can either find it on [Nuget Package Manager](https://www.nuget.org/packages/PDDLSharp/), [GitHub Package Manager](https://github.com/kris701/PDDLSharp/pkgs/nuget/PDDLSharp) or simply download the source code and compile it yourself.
