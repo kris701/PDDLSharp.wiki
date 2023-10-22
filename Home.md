@@ -16,6 +16,72 @@ Welcome to PDDLSharp!
 This wiki serves to document how to use different parts of PDDLSharp.
 If you encounter any problems, please make sure you have read through the wiki first. If you can still not find an answer, feel free to make an [issue](https://github.com/kris701/PDDLSharp/issues).
 
+# What is PDDL?
+PDDL is a standardised format that is extensively used in planning. The general idea of it is to have a set of initial facts (predicates), a set of goal facts we want to each and a set of actions that modify facts. The PDDL format is split into two parts; a domain and a problem. The domain contains the definitions of the actions, as well as what predicates can be used. An example of a domain can be the well known domain Gripper. Gripper is a domain where the goal is to move balls to other rooms by means of a robot hand. It usually consists of 3 actions, `pick`, `move` and `drop`. An example of a [gripper domain](https://github.com/aibasel/downward-benchmarks/blob/master/gripper/domain.pddl) could be:
+```PDDL
+(define (domain gripper-strips)
+   (:predicates (room ?r)
+		(ball ?b)
+		(gripper ?g)
+		(at-robby ?r)
+		(at ?b ?r)
+		(free ?g)
+		(carry ?o ?g))
+
+   (:action move
+       :parameters  (?from ?to)
+       :precondition (and  (room ?from) (room ?to) (at-robby ?from))
+       :effect (and  (at-robby ?to)
+		     (not (at-robby ?from))))
+
+
+
+   (:action pick
+       :parameters (?obj ?room ?gripper)
+       :precondition  (and  (ball ?obj) (room ?room) (gripper ?gripper)
+			    (at ?obj ?room) (at-robby ?room) (free ?gripper))
+       :effect (and (carry ?obj ?gripper)
+		    (not (at ?obj ?room)) 
+		    (not (free ?gripper))))
+
+
+   (:action drop
+       :parameters  (?obj  ?room ?gripper)
+       :precondition  (and  (ball ?obj) (room ?room) (gripper ?gripper)
+			    (carry ?obj ?gripper) (at-robby ?room))
+       :effect (and (at ?obj ?room)
+		    (free ?gripper)
+		    (not (carry ?obj ?gripper)))))
+```
+Where the predicate and actions definitions can be seen.
+
+The other part is the problem declaration. This contains the initial facts and goal facts, so its more or less an instanciated version of the domain. An example of a [gripper problem](https://github.com/aibasel/downward-benchmarks/blob/master/gripper/prob01.pddl) can be seen below:
+```PDDL
+(define (problem strips-gripper-x-1)
+   (:domain gripper-strips)
+   (:objects rooma roomb ball4 ball3 ball2 ball1 left right)
+   (:init (room rooma)
+          (room roomb)
+          (ball ball4)
+          (ball ball3)
+          (ball ball2)
+          (ball ball1)
+          (at-robby rooma)
+          (free left)
+          (free right)
+          (at ball4 rooma)
+          (at ball3 rooma)
+          (at ball2 rooma)
+          (at ball1 rooma)
+          (gripper left)
+          (gripper right))
+   (:goal (and (at ball4 roomb)
+               (at ball3 roomb)
+               (at ball2 roomb)
+               (at ball1 roomb))))
+```
+This example is just a very simple domain, PDDL contains many more constructs to make more advanced domains and problems or to extend their possibilities.
+
 # How to install PDDLSharp?
 There are a few ways to install PDDLSharp on.
 You can either find it on [Nuget Package Manager](https://www.nuget.org/packages/PDDLSharp/), [GitHub Package Manager](https://github.com/kris701/PDDLSharp/pkgs/nuget/PDDLSharp) or simply download the source code and compile it yourself.
