@@ -82,6 +82,10 @@ The other part is the problem declaration. This contains the initial facts and g
 ```
 This example is just a very simple domain, PDDL contains many more constructs to make more advanced domains and problems or to extend their possibilities.
 
+# Why PDDLSharp?
+PDDLSharp is much more than just a parser for PDDL, it contains contextualisers, analysers, code generators, macro generators, plan validators, grounders and much more. And it is fully managed, open source C# code, so no mucking about with ANTLR grammars and weird return node formats.
+PDDLSharp can serve as a solid and tested backbone for your own project, whether you just want to parse PDDL or use some other more advanced PDDLSharp components.
+
 # How to install PDDLSharp?
 There are a few ways to install PDDLSharp on.
 You can either find it on [Nuget Package Manager](https://www.nuget.org/packages/PDDLSharp/), [GitHub Package Manager](https://github.com/kris701/PDDLSharp/pkgs/nuget/PDDLSharp) or simply download the source code and compile it yourself.
